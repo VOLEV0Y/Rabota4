@@ -38,7 +38,6 @@
             {% for message in messages %}
                 <p>{{ message }}</p>
             {% endfor %}
-            <button class="popup-close">×</button>
         </div>
     {% endif %}
 
@@ -50,9 +49,5 @@
         <p>© 2026 Водить.РФ</p>
         <img src="{% static 'img/social.png' %}" alt="Соцсети" class="social">
     </footer>
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
-    <script src="{% static 'script.js' %}"></script>
 </body>
 </html>

@@ -1,11 +1,21 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <h1>Регистрация</h1>
+    <h2>Регистрация</h2>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit" class="btn">Зарегистрироваться</button>
     </form>
-    <p><a href="{% url 'login' %}">Уже зарегистрированы? Вход</a></p>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    
+    <script>
+        $(document).ready(function(){
+            $('input[data-mask]').each(function() {
+                $(this).mask($(this).attr('data-mask'));
+            });
+        });
+    </script>
 {% endblock %}

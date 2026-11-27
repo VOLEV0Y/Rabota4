@@ -4,15 +4,34 @@
 {% block content %}
     <h1>Личный кабинет</h1>
 
-    <div class="slider" id="slider">
+    <div class="slider">
+        <input type="radio" name="slide" id="s1">
+        <input type="radio" name="slide" id="s2">
+        <input type="radio" name="slide" id="s3">
+        <input type="radio" name="slide" id="s4">
+
         <div class="slides">
-            <img src="{% static 'img/slide1.jpg' %}" alt="">
-            <img src="{% static 'img/slide2.jpg' %}" alt="">
-            <img src="{% static 'img/slide3.jpg' %}" alt="">
-            <img src="{% static 'img/slide4.jpg' %}" alt="">
+            <div class="slide">
+                <img src="{% static 'img/slide1.jpg' %}" alt="">
+                <label for="s4" class="arrow prev">‹</label>
+                <label for="s2" class="arrow next">›</label>
+            </div>
+            <div class="slide">
+                <img src="{% static 'img/slide2.jpg' %}" alt="">
+                <label for="s1" class="arrow prev">‹</label>
+                <label for="s3" class="arrow next">›</label>
+            </div>
+            <div class="slide">
+                <img src="{% static 'img/slide3.jpg' %}" alt="">
+                <label for="s2" class="arrow prev">‹</label>
+                <label for="s4" class="arrow next">›</label>
+            </div>
+            <div class="slide">
+                <img src="{% static 'img/slide4.jpg' %}" alt="">
+                <label for="s3" class="arrow prev">‹</label>
+                <label for="s1" class="arrow next">›</label>
+            </div>
         </div>
-        <button class="arrow prev">‹</button>
-        <button class="arrow next">›</button>
     </div>
 
     <h2>Мои заявки</h2>

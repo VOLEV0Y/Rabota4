@@ -11,14 +11,17 @@ class User(AbstractUser):
         validators=[RegexValidator(r'^[A-Za-z0-9]{6,}$', 'Только латинские буквы и цифры, минимум 6 символов')],
         error_messages={'unique': 'Такой логин уже занят'},
     )
-    email = models.EmailField('E-mail')
+    
+    email = models.EmailField('E-mail', blank=True, null=True) 
     full_name = models.CharField('ФИО', max_length=255)
     birth_date = models.DateField('Дата рождения', null=True)
     phone = models.CharField(
         'Телефон',
         max_length=20,
-        validators=[RegexValidator(r'^8\(\d{3}\)\d{3}-\d{2}-\d{2}$', 'Телефон в формате 8(999)123-45-67')],
+        validators=[RegexValidator(r"^8 \(\d{3}\) \d{3}-\d{2}-\d{2}$", 'Телефон в формате 8 (999) 123-45-67')],
     )
+
+    REQUIRED_FIELDS = [] 
 
     def __str__(self):
         return self.username

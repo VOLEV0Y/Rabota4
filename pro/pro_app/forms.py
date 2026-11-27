@@ -9,15 +9,17 @@ class RegisterForm(forms.ModelForm):
         model = User
         fields = ['username', 'password', 'full_name', 'birth_date', 'phone', 'email']
         widgets = {
-            'birth_date': forms.TextInput(attrs={
-                'data-mask': '00.00.0000',
-                'placeholder': 'ДД.ММ.ГГГГ',
-            }),
+            'birth_date': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
             'phone': forms.TextInput(attrs={
-                'data-mask': '8(000)000-00-00',
-                'placeholder': '8(___)___-__-__',
+                'maxlength': "18",
+                'data-mask': "8 (000) 000-00-00", 
+                'placeholder': "8 (___) ___-__-__",
             }),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['phone'].initial = '8('
 
     def save(self, commit=True):
         user = super().save(commit=False)
@@ -31,8 +33,5 @@ class RequestForm(forms.ModelForm):
         model = Request
         fields = ['transport', 'start_date', 'payment']
         widgets = {
-            'start_date': forms.TextInput(attrs={
-                'data-mask': '00.00.0000',
-                'placeholder': 'ДД.ММ.ГГГГ',
-            }),
+            'start_date': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
         }
