@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Курсы вождения</h1>
+
+    <div class="courses">
+        {% for course in courses %}
+            <div class="card">
+                <img src="{{ course.image.url }}" alt="{{ course.title }}" class="course-img">
+                <h3>{{ course.title }}</h3>
+                <p>{{ course.price }} руб.</p>
+                <a href="{% url 'request_create' %}?transport={{ course.pk }}" class="btn">Записаться</a>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
